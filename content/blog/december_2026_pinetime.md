@@ -17,7 +17,7 @@ summary: "The PineTime Pro Pilot batch aimed at developers gears up to begin pro
 
 ---
 
-![Blog post banner artwork](/blog/images/pine64_banners/festival_lights_notext.png)
+![Blog post banner artwork](/blog/images/pine64_banners/festival_lights_white.png)
 
 {{< toc >}}
 
