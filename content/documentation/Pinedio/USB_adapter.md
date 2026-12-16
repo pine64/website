@@ -313,3 +313,7 @@ I found [this C++ driver](https://github.com/YukiWorkshop/sx126x_driver). It’s
 As I don’t have any 'raw' LoRa device on hands, I check that it was actually transmitting something using my SDR setup (simple TNT usb key and **Gqrx** software):
 
 {{< figure src="/documentation/images/pine64-lora-usb-adapter-sdr.png" width="500" >}}
+
+### Software using the USB adapter
+
+* [LoRaHAM Pi Control](https://github.com/makrohard/loraham-pi-control/) runs mesh stacks such as Meshtastic, MeshCore and Reticulum on the USB adapter from a virtual machine on a PC (a ready Debian image; pass the adapter through to the VM) or on a Raspberry Pi, set up and controlled from a web interface. It drives the adapter in user space through a fork of PINE64's CH341 library, so no kernel module is needed.
