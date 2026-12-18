@@ -4,9 +4,11 @@ date: "2024-12-29"
 authors: ["JF002"]
 images:
   - "/blog/images/pinetime-bootloader-1-0-1.jpg"
-aliases:
-  - /documentation/PineTime/Software/Switching_between_InfiniTime_and_Wasp-os/
 ---
+
+{{< admonition type="note" >}}
+**Update, December 2026:** this is fixed in [wasp-os 0.5](https://wasp-os.org/news/wasp-os-0.5/). Its reloader installs bootloader 1.0.1, so you can switch between InfiniTime and wasp-os again: see [Switching your PineTime between InfiniTime and Wasp-os](/documentation/PineTime/Software/Switching_between_InfiniTime_and_Wasp-os/).
+{{</ admonition >}}
 
 In July 2024, PineStore [notified the community](https://github.com/InfiniTimeOrg/InfiniTime/issues/2096) that a small hardware change was needed on the PineTime: the current flash chip was end of life (EoL) and needed to be replaced by a new one. From the software point of view, the new chip behaves exactly like the old on so very few code changes were required to support it.
 
