@@ -183,7 +183,13 @@ The stock speed for the little cores is 1.4GHz and on the big cores it is 1.8GHz
 
 ## ROCK64
 
-DTB is in `/boot/dtbs/rockchip/rk3328-rock64.dtb`. CPU clock rates are inside `opp_table0` as hexadecimal numbers in the `opp-hz` field.
+### CPU
+
+The DTB is in `/boot/dtbs/rockchip/rk3328-rock64.dtb`. First, convert the DTB into a DTS file:
+
+    dtc -I dtb -O dts /boot/dtbs/rockchip/rk3328-rock64.dtb -o /boot/dtbs/rockchip/rk3328-rock64.dts
+
+CPU clock rates are inside `opp_table0` as hexadecimal numbers in the `opp-hz` field.
 
 Check the achieved clock speed with `sudo cat /sys/kernel/debug/clk/clk_summary | grep armclk`.
 
@@ -200,5 +206,20 @@ Thanks to [Ayufan](https://github.com/ayufan-rock64)'s work (with their [overclo
             opp-microvolt = <0x162010>;
             clock-latency-ns = <0x9c40>;
     };
+
+Convert back the DTS file into a DTB:
+
+    dtc -I dts -O dtb /boot/dtbs/rockchip/rk3328-rock64.dts -o /boot/dtbs/rockchip/rk3328-rock64.dtb
+
+Update the value of `MAX_SPEED` in `/etc/default/cpufrequtils` to the one you want: either 1392000 or 1512000.
+
+Once you've rebooted your board, you should see the results:
+
+- `cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_frequencies` should echo `408000 600000 816000 1008000 1200000 1296000 1392000 1512000`
+- `cat /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq` should echo the value you've set as `MAX_SPEED` in `/etc/default/cpufrequtils`
+
+And then, you know you've successfully overclocked your Rock64 :)
+
+### GPU
 
 GPU needs investigating, but current mainline device tree does not try to clock up the GPU at all.
