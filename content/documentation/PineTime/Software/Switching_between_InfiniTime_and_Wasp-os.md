@@ -1,6 +1,6 @@
 ---
 title: "Switching your PineTime between InfiniTime and Wasp-os"
-draft: true # Unreleased. Remove alias from /blog/please-refrain-from-installing-waspos-on-new-pinetimes-for-the-moment.md before releasing
+draft: false
 menu:
   docs:
     title: "Switching InfiniTime and Wasp-os"
@@ -12,59 +12,53 @@ aliases:
 ---
 
 {{< admonition type="warning" >}}
-**Do not attempt to change between infinitime and wasp-os on watches shipped with bootloader v1.0.1.** Your device may be **bricked** and **will require unsealing** to revive it!
-
-This issue should be resolved soon, and this warning will be removed when all guides have been updated.
+To go back to InfiniTime, only use the `reloader-factory` file of [wasp-reloader 1.0](https://github.com/wasp-os/wasp-reloader/releases/tag/v1.0) or later. **Older ones, including those of wasp-os 0.4 and 0.5, can brick your watch**, and you then have to open it to revive it.
 {{</ admonition >}}
 
 ## Introduction
 
-Both Infinitime and Wasp-os are very cool OS’es for the [PineTime](/documentation/PineTime) and many people will want to try both. This is possible, even with a sealed device!
+Both InfiniTime and wasp-os are very cool OSes for the [PineTime](/documentation/PineTime) and many people will want to try both. This is possible, even with a sealed device!
 
-Both devices use the same Nordic (legacy) DFU protocol for updating firmware over the air. But the BLE stack and the bootloaders for both are different. That’s why we need to use the [reloader](https://github.com/daniel-thompson/wasp-reloader). However, instructions you find elsewhere (including [Daniel Thompsons video](https://www.youtube.com/watch?v=lPasAt1LJmo)) are somewhat outdated.
+Both use the same Nordic (legacy) DFU protocol for updating firmware over the air, but their Bluetooth stacks and bootloaders are different. That is why switching goes through the [reloader](https://github.com/wasp-os/wasp-reloader): a small program that replaces the bootloader, and is sent to the watch like a firmware update.
 
 Flashing can be done with any of
 
-* [Gadgetbridge](https://www.gadgetbridge.org) (Android >= 4.4)
+* [wasptool](https://pypi.org/project/wasptool/), wasp-os's command line tool (Linux, macOS and Windows): run it with `uvx wasptool`
+* [Gadgetbridge](https://www.gadgetbridge.org) (Android)
 * [Amazfish](https://github.com/piggz/harbour-amazfish) (SailfishOS and Linux)
-* [Siglo](https://github.com/alexr4535/siglo) (Linux desktop and Pinephone) (Use the 'Manual OTA File' option)
-* [PinetimeFlasher](https://github.com/ZephyrLabs/PinetimeFlasher) (Windows)
-* ota-dfu-python (Linux CLI) which is included in sources of both Infinitime and Wasp-os
-  * `InfiniTime/bootloader/ota-dfu-python/dfu.py`
-  * `wasp-os/tools/ota-dfu-python/dfu.py`
+* [Siglo](https://github.com/alexr4535/siglo) (Linux desktop and PinePhone) (use the 'Manual OTA File' option)
 
-{{< admonition type="note" >}}
- We removed mentions to NRFConnect as this app is closed source and recent versions do not work anymore with InfiniTime (the last version known to work is 4.24.3). If you used NRFConnect in the past, we recommend you switch to Gadgetbridge.
-{{</ admonition >}}
+Charge the watch fully before you start. Running out of power while the bootloader is replaced can brick a sealed watch.
 
-This guide has been last updated for Infinitime 1.1.0 and Wasp-os 0.4.1.
+This guide has been last updated for wasp-os 0.5.
 
-{{< figure src="/documentation/images/Flash-reloader-mcuboot.jpg" caption="Flashing reloader-mcuboot.zip" width="600" >}}
-{{< figure src="/documentation/images/Flash-micropython.jpg" caption="Flashing micropython.zip" width="400" >}}
+## InfiniTime to wasp-os
 
-## InfiniTime to Wasp-os
+Recent versions of InfiniTime refuse the update until you enable over-the-air updates in the settings on the watch, so do that first.
 
-All the zips you need can be found from the [wasp-os installation guide](https://wasp-os.readthedocs.io/en/latest/install.html#binary-downloads).
+With wasptool, wake the watch so that InfiniTime shows a watch face and run:
 
-* Make sure the watch is running Infinitime and can be found by your companion device (PC, phone, etc).
-* First we need to flash the reloader, with the wasp-os bootloader as payload. To do this, flash: `wasp-os-0.4/build-pinetime/reloader-mcuboot.zip`
-* After flashing, it will boot using the Infinitime bootloader (green large pine cone), then it’ll hang for a few seconds, then it’ll show the reloader animation (blue smaller pine cone), and then it’ll boot the wasp-os bootloader.
-* Make sure the watch is on the screen with the pine cone and arrow. If it is in a bootloop instead, then reboot the watch by holding the button until the arrow appears.
-* Now you can flash micropython with wasp-os: `wasp-os-0.4/build-pinetime/micropython.zip`
+```sh
+uvx wasptool update
+```
+
+wasptool downloads the reloader and wasp-os from [wasp-os.org/builds](https://wasp-os.org/builds/) and sends both. With another app, download `reloader-mcuboot-pinetime-<version>.zip` and `wasp-os-pinetime-<version>.zip` from [wasp-os.org/builds](https://wasp-os.org/builds/), then:
+
+* Make sure the watch is running InfiniTime and can be found by your companion device (PC, phone, etc).
+* Flash `reloader-mcuboot-pinetime-<version>.zip`.
+* After flashing, the watch boots with the InfiniTime bootloader (large green pine cone), then shows the reloader (small blue pine cone that slowly turns white), and then starts the wasp-os bootloader, which shows a pine cone with an arrow and advertises as *PineDFU*.
+* Flash `wasp-os-pinetime-<version>.zip`.
 * Wasp-os should now boot. Enjoy!
+
+See the [wasp-os installation guide](https://docs.wasp-os.org/install.html) for more.
 
 ## Wasp-os to InfiniTime
 
-{{< figure src="/documentation/images/Flash-reloader-infinitime-recovery.jpg" caption="Flashing reloader-infinitime-recovery-0.14.1.zip" width="500" >}}
-{{< figure src="/documentation/images/Flash-infinitime.jpg" caption="Flashing pinetime-mcuboot-app-dfu-1.1.0.zip" width="600" >}}
+Download `reloader-factory-pinetime-1.0.zip` from [wasp-reloader 1.0](https://github.com/wasp-os/wasp-reloader/releases/tag/v1.0). It installs InfiniTime bootloader 1.0.1 and the InfiniTime 0.11.0 recovery firmware, from which you can install the latest InfiniTime.
 
-The `reloader-factory.zip` was broken in the original wasp-os 0.4 but was fixed in wasp-os 0.4.1. However the Infinitime binaries are outdated the 0.4 release and I do not recommend flashing these. Older InfiniTime versions have flaky BLE which makes upgrading from there very unreliable.
+* With wasptool, run `uvx wasptool ota reloader-factory-pinetime-1.0.zip` while wasp-os runs: wasptool restarts the watch into its bootloader first. With another app, hold the button until the pine cone with the arrow appears, and flash the zip to *PineDFU*.
+* The reloader runs (small blue pine cone), then the InfiniTime bootloader starts the recovery firmware.
+* Flash the [latest InfiniTime](https://github.com/InfiniTimeOrg/InfiniTime/releases) (`pinetime-mcuboot-app-dfu-<version>.zip`) with Gadgetbridge or another InfiniTime companion app. The recovery firmware is old, so this may take a second try. If the app can't find the watch, restart the watch first.
+* InfiniTime should now boot. Open Settings, Firmware on the watch and tap Validate, otherwise the recovery firmware comes back at the next restart. Enjoy!
 
-You can get newer binaries from the wasp-os projects CI system (see the [wasp-os installation guide](https://wasp-os.readthedocs.io/en/latest/install.html#binary-downloads)) or alternatively, I made my own containing just the [InfiniTime 0.14.1](https://github.com/JF002/InfiniTime/releases/tag/0.14.1) [recovery firmware](https://github.com/JF002/pinetime-mcuboot-bootloader/blob/develop/README.md#recovery-firmware). This allows you to flash any future release of InfiniTime without having to find a new reloader zip. Get the [reloader zip here](https://github.com/Peetz0r/wasp-reloader/releases/tag/infinitime-0.14.1-recovery) and the [latest Infinitime here](https://github.com/JF002/InfiniTime/releases).
-
-* Reboot the watch by holding the button until the pine cone arrow appears.
-* Flash the reloader zip: `reloader-infinitime-recovery-0.14.1.zip`
-* After flashing, the reloader will run (blue smaller pine cone), then it’ll boot the InfiniTime bootloader (large pine cone) will run.
-* Boot the watch into recovery mode by holding the button until the pine cone turns red. It’ll boot again (large pine cone will turn green) and then the InfiniTime logo will appear.
-* You can now flash InfiniTime 1.1.0 (or any other version): `pinetime-mcuboot-app-dfu-1.1.0.zip`
-* InfiniTime should now boot. Enjoy!
+PineTimes with bootloader 1.0.2 (the newest batches, with a new display) end up with bootloader 1.0.1 this way. InfiniTime works with it; the bootloader's own logo may show rotated, which is harmless.

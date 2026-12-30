@@ -17,10 +17,10 @@ menu:
 | MbedOS | https://os.mbed.com | https://github.com/ARMmbed/mbed-os | [sethitow/mbed-pinetime](https://github.com/sethitow/mbed-pinetime)<br> [geoffrey.vl/mbed-pinetime](https://github.com/geoffrey-vl/mbed-pinetime) |
 | RIOT | http://riot-os.org/ | https://github.com/RIOT-OS/RIOT/ | [bosmoment/PineTime-apps](https://github.com/bosmoment/PineTime-apps) |
 | TinyGo | https://tinygo.org | https://github.com/tinygo-org/tinygo | [aykevl/go-smartwatch](https://github.com/aykevl/go-smartwatch) |
-| wasp-os (MicroPython) | https://wasp-os.readthedocs.io/ | https://github.com/daniel-thompson/wasp-os | [WaspOS PineTime install guide](https://wasp-os.readthedocs.io/en/latest/install.html#pine64-pinetime-developer-edition)<br> [Papier watchface (installable MicroPython module)](https://github.com/Norulab/wasp-os/releases/tag/papier-v1.0.0) |
+| wasp-os (MicroPython) | https://wasp-os.org/ | https://github.com/wasp-os/wasp-os | [WaspOS PineTime install guide](https://docs.wasp-os.org/install.html)<br> [Papier watchface (installable MicroPython module)](https://github.com/Norulab/wasp-os/releases/tag/papier-v1.0.0) |
 | Rust + RTFM | https://rtfm.rs/ | [rtfm-rs/cortex-m-rtfm](https://github.com/rtfm-rs/cortex-m-rtfm) | https://github.com/dbrgn/pinetime-rtfm/ |
 | Bare Metal |  | https://github.com/xriss/timecake<br> https://github.com/Arc13/Pyrus | [xriss/timecake](https://github.com/xriss/timecake)<br> [Arc13/Pyrus](https://github.com/Arc13/Pyrus) |
-| AdaFruit bootloader |  | https://github.com/adafruit/Adafruit_nRF52_Bootloader | [daniel-thompson/wasp-bootloader](https://github.com/daniel-thompson/wasp-bootloader) |
+| AdaFruit bootloader |  | https://github.com/adafruit/Adafruit_nRF52_Bootloader | [wasp-os/wasp-bootloader](https://github.com/wasp-os/wasp-bootloader) |
 | Useful drivers |  | https://github.com/sethitow/mbed-pinetime | [https://github.com/sethitow/mbed-pinetime](https://github.com/sethitow/mbed-pinetime/tree/master/drivers) |
 | watchful (rust) | | https://github.com/lulf/watchful | [https://github.com/lulf/watchful](https://github.com/lulf/watchful) |
 

@@ -17,4 +17,4 @@ aliases:
 
 * [InfiniTime installation](https://github.com/JF002/Pinetime)
 * [Zephyr installation](https://github.com/najnesnaj/pinetime-zephyr) Beginner manual which explains how to install Zephyr (by najnesnaj).
-* [Wasp-OS installation](https://wasp-os.readthedocs.io/en/latest/) Full manual with install instructions and an application writer’s guide.
+* [Wasp-OS installation](https://docs.wasp-os.org/install.html) Full manual with install instructions and an application writer’s guide.
